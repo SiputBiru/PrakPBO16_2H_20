@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mariadb:lts
+    container_name: dbperpus-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+      MARIADB_DATABASE: dbperpus
+    volumes:
+      - dbperpus-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  dbperpus-data:
